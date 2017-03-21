@@ -42,7 +42,6 @@ for i in islice(df.iterrows(), 50):
                     ))['host'].lower(),
             force=True)
 
-        
 
 d = DotMap(schema)
 
@@ -65,4 +64,9 @@ d = DotMap(schema)
 
     d.metadata.host_detail = parse_nomenclature_iav(
         d.relative.taxonomy.nomenclature)['host'].lower()
+
+
+# easy transformation
+dm = DotMap(d)
+d = dm.to_dict()
 ```
