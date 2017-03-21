@@ -1,7 +1,7 @@
 ## Basics
 
-- [home](https://github.com/viehwegerlib/zoo/wiki/home)
-- [work with documents](https://github.com/viehwegerlib/zoo/wiki/work_w_documents)
+- [Home](https://github.com/viehwegerlib/zoo/wiki/Home)
+- [Work with documents](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents)
 - [FAQ](https://github.com/viehwegerlib/zoo/wiki/FAQ)
 
 ## Recipes
