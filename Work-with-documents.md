@@ -1,5 +1,3 @@
-## Working with documents
-
 Documents are nested hash maps. In zoo, they appear in three forms:
 
 - DotMap object for object-like navigation and quick changes
