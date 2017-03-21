@@ -1,3 +1,3 @@
-Welcome to the zoo wiki2!
+Welcome!
 
 [[https://github.com/viehwegerlib/zoo/blob/master/zoo/img/main.png|alt=main]]
