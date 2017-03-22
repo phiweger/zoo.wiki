@@ -1,7 +1,7 @@
 ## Basics
 
 - [Home](https://github.com/viehwegerlib/zoo/wiki/Home)
-- [Vale proposition](https://github.com/viehwegerlib/zoo/wiki/Value-proposition)
+- [Value proposition](https://github.com/viehwegerlib/zoo/wiki/Value-proposition)
 - [Implementation](https://github.com/viehwegerlib/zoo/wiki/Implementation)
 - [Work with documents](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents)
 - [FAQ](https://github.com/viehwegerlib/zoo/wiki/FAQ)

@@ -9,7 +9,6 @@ a rich diversity of viral genomes is discovered. Their host distribution is part
 
 Current solutions lack on three aspects: integration, flexibility and availability.
 
-
 {==Integration:==}{>>fragmentation etc.<<} The current multitude and heterogeneity of databases make this a very tedious exercise. Each database comes with its own format requirements, interfaces and "documentational language". 
 Combining a dataset from multiple sources thus requires much time, love and effort. The variation in the database landscape reflects the nature of biological data, which is at best fragmented, inconsistent and simply messy. With newly emerging technologies we expect this problem to only worsen.
 
@@ -19,15 +18,15 @@ Combining a dataset from multiple sources thus requires much time, love and effo
 
 {>>Desiderata.<<}
 
-We derive three desiderata of a datastructure in (viral) bioinformatics from the above discussion:
+From these shortcomings we can directly derive three desiderata of a datastructure in (viral) bioinformatics:
 
-{==Ideally, we would like a dynamic view on a subset of the available data space, which we'll call "data hub", in accordance with the COMPARE initiative. To be useful, a data hub should satisfy three desiderata:==}{>>no ref to compare<<} 
+{==Ideally, we would like a dynamic view on a subset of the available data space, which we'll call "data hub", in accordance with the COMPARE initiative. To be useful, a data hub should satisfy three desiderata:==}{>>no ref to compare, leave out paragraph<<} 
 
-First, it needs to support rich data structures, e.g. allowing entries to be nested and/ or linked. This is a necessity to represent biological data, which in spite of curative efforts remain mostly messy. As already mentioned, this trend towards more entropy is likely to continue, while curative resources remain flat.
+{>>@Flexibility:<<} First, it needs to support rich data structures, e.g. allowing entries to be nested and/ or linked. This is a necessity to represent biological data, which in spite of curative efforts remain mostly messy. As already mentioned, this trend towards more entropy is likely to continue, while curative resources remain flat.
 
-Second, a data hub needs a well designed API, which allows complex queries of the raw data. Ideally, it would also offer convenience functions to combine data in informative ways. For example, we would like to query sequence data by taxonomy as well as phylogeny, besides the basic aggragation based on sample metadata. The API should link to downstream analyses with third party tools, such as multiple sequence alignments and the application of machine learning techniques.
+{>>@Integration:<<} Second, a data hub needs a well designed API, which allows complex queries of the raw data. Ideally, it would also offer convenience functions to combine data in informative ways. For example, we would like to query sequence data by taxonomy as well as phylogeny, besides the basic aggragation based on sample metadata. The API should link to downstream analyses with third party tools, such as multiple sequence alignments and the application of machine learning techniques.
 
-Third, we likely need to share data with collaborators and other stakeholders. Thus, the data hub needs to be implemented in a highly portable way, including easy and quick setup/ deletion as well as version control. The hub is created for usage in the context of a project, and is discarded after usage, while logging all the steps needed to recreate it if need be. Furthermore, we need to create a registry of all available data hubs. 
+{>>@Availability:<<} Third, we likely need to share data with collaborators and other stakeholders. Thus, the data hub needs to be implemented in a highly portable way, including easy and quick setup/ deletion as well as version control. The hub is created for usage in the context of a project, and is discarded after usage, while logging all the steps needed to recreate it if need be. Furthermore, we need to create a registry of all available data hubs. 
 An important property of being portable is the ability to work locally and offline. That is why a data hub should not require access to cloud services at all times. However, any implementation needs to be scalable too: It should not matter whether the data hub contains 1 thousand or 1 billion entries, with seamless upscaling in remote compute environments. 
 
 [^scarlet]: Sherlock Holmes, Study in scarlet {>>q<<}

@@ -4,7 +4,9 @@ Documents are nested hash maps. In zoo, they appear in three forms:
 - dict, where we make changes to a schema more explicit
 - JSON formatted string for data movement (backup, sharing etc.)
 
-We'll create the following document using a both a dict and a DotMap object. Note that if we wanted to enforce a schema, a DotMap is not ideal, because it allows assignment to non-existing keys as well as replacement of existing ones. If schema enforcment is desired, we use `zoo.utils.deep_set()` and `deep_get()`, with explicit arguments for key creation (`force`) and replacement (`replace`). For further details on how to use these two functions look at the `zoo.utils` [test file](https://github.com/viehwegerlib/zoo/blob/master/zoo/tests/test_utils.py).
+We'll create the following document using both a dict and a DotMap object. Note that if we wanted to enforce a schema, DotMap is not ideal, because it allows assignment to non-existing keys as well as replacement of existing ones. If schema enforcement is desired, we use `zoo.utils.deep_set()` and `deep_get()`, with explicit arguments for key creation (`force`) and replacement (`replace`). For further details on how to use these two functions look at the `zoo.utils` [test file](https://github.com/viehwegerlib/zoo/blob/master/zoo/tests/test_utils.py).
+
+Enforcing a schema:
 
 ```
 for i in islice(df.iterrows(), 50):
@@ -41,8 +43,11 @@ for i in islice(df.iterrows(), 50):
                     d, 'relative.taxonomy.nomenclature'
                     ))['host'].lower(),
             force=True)
+```
 
+Being more relaxed about the schema (and prone accidental key assignments):
 
+```
 d = DotMap(schema)
 
     d._id = str(uuid4())
