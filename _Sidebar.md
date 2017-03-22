@@ -5,6 +5,12 @@
 - [Implementation](https://github.com/viehwegerlib/zoo/wiki/Implementation)
 - [Work with documents](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents)
 - [Work with schemas](https://github.com/viehwegerlib/zoo/wiki/Work-with-schemas)
+- [Features](https://github.com/viehwegerlib/zoo/wiki/Features)
+- [* EDA](https://github.com/viehwegerlib/zoo/wiki/EDA)
+- [* Sample](https://github.com/viehwegerlib/zoo/wiki/Sample)
+- [* Phylogeny](https://github.com/viehwegerlib/zoo/wiki/Phylogeny)
+- [* Taxonomy](https://github.com/viehwegerlib/zoo/wiki/Taxonomy)
+- [* Network](https://github.com/viehwegerlib/zoo/wiki/Network)
 - [FAQ](https://github.com/viehwegerlib/zoo/wiki/FAQ)
 
 ## Recipes
