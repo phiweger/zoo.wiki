@@ -1,0 +1,5 @@
+- (unconstrained) MSA storage + API interface to mafft
+- alignment storage w/ in the future: (constrained) MSA storage (alignment tree, see GLUE software)
+- API to export to RAxML and BEAST
+- storing tree in zoo
+- easy fasta export

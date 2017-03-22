@@ -1,1 +1,4 @@
 - linked records (graph db)
+- e.g. host-pathogen network
+- segmented viruses
+- assembly graph storage
