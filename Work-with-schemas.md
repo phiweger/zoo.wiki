@@ -1,5 +1,3 @@
-## Schema
-
 zoo is a sequence centric data structure, which influences the database schema design. A sequence record comprises 4 main components or "fields": 
 
 - sequence
