@@ -1,3 +1,4 @@
+- geolocation handling
 - R interface through [mongolite?](https://cran.r-project.org/web/packages/mongolite/index.html)
 - mapping
 - basic stats
