@@ -33,6 +33,8 @@ with open(get_schema('annotation.json')) as infile:
 iav['derivative']['annotation'].append(anno)
 ```
 
+To see how you can enforce a schema when importing data, refer to the corresponding wiki entry ["Working with documents"](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents).
+
 ## Technicalities
 
 - representing "empty" in JSON, tl;dr: there is no standard (stackoverflow, 21120999)
