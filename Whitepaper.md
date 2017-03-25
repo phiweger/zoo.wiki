@@ -139,21 +139,20 @@ zoo aims to implement common interfaces between data cells and NCBI, EBI, UniPro
 
 ## Yeah, but does it scale?
 
-zoo's (database) engine is provided by MongoDB, the de-facto industry standard in NoSQL databases. It provides excellent horizontal scalability. 
+zoo's (database) engine is provided by [MongoDB](https://en.wikipedia.org/wiki/MongoDB), the de-facto industry standard in NoSQL databases. It provides excellent horizontal scalability. 
 
 Because MongoDB is a NoSql (document) database, its internal representation of data as documents and collections maps very well to zoo's data representation in data cells (= collections) and sequence records (= documents). 
 
 MongoDB recently added graph database functionalities, which allow rich linkage between sequence records, e.g. see an example [here](https://github.com/viehwegerlib/zoo/blob/master/examples/link_virus_segments.py).
 
-Because zoo will be optionally distributed as a [docker]() container, a data cell can be moved to a larger compute environment if local resources are not sufficient anymore. Note however that [we can load](https://github.com/viehwegerlib/zoo/blob/master/examples/import_flu_ncbi_dump.py) all available Influenza A virus sequences (> 700 k) from fasta in less than 10 min, and query them in subsecond time on a typical laptop.
+A data cell can be moved to a larger compute environment if local resources are not sufficient anymore. Note however that [we can load](https://github.com/viehwegerlib/zoo/blob/master/examples/import_flu_ncbi_dump.py) all available Influenza A virus sequences (> 700 k) from fasta in less than 10 min, and query them in subsecond time on a typical laptop.
+
+We plan to make zoo available as a [docker](https://en.wikipedia.org/wiki/Docker_(software)) container, further facilitating a transfer to larger compute environments.
 
 ## What else can I do with it?
 
-Use cases we are investigating and which are feasible with zoo are:
+Some of the use cases we are investigating and which are feasible with zoo:
 
 - Query a large (metagenomic) read set against a curated data cell, and classify the reads if they are identifyable from the cell's contents. This could either be a negative filter (to exclude all identified reads) if the aim is virus discovery, or a positive one if we want to isolate e.g. RNA-dependent RNA-polymerase fragments.
 - Link and search host and pathogen sequence information in a graph-database like manner.
-- We'll think of more stuff.
-
-## More technicalities
-
+- We'll think of more stuff in the near future.
