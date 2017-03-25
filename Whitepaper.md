@@ -1,6 +1,6 @@
 ## What is zoo?
 
-zoo is a __protocol__ to compose, manipulate and share units of sequence data, socalled __data cells__. Their are shared through a decentralized peer-to-peer network, implementing an __offline first__ design. Data cells are indexed in a __registry__, where both a cell's metadata and its sequence content can be seached (the latter via minhash signatures). zoo is highly __scalable__, so that it does not matter whether a cell contains 10 or 10 billion sequences.
+__zoo__ is a tool to compose, manipulate and share units of sequence data, so-called __data cells__. Their are shared through a decentralized peer-to-peer network, implementing an __offline first__ design. Data cells are indexed in a __registry__, where both a cell's metadata and its sequence content can be seached (the latter via minhash signatures). zoo is highly __scalable__, so that it does not matter whether a cell contains 10 or 10 billion sequences.
 
 zoo mainly intents to (in no particular order):
 
@@ -64,48 +64,96 @@ As a further example, each genome segment of a segmented virus such as Influenza
 
 ## What is a data cell?
 
-A data cell is a __collection__ of documents. zoo provides two components to work with data cells: a (Python) __library__ and a database __engine__. As mentioned above, "to work with" means mostly three things:
+A data cell is a __collection__ of documents. A data cell interacts with the outside world through zoo. zoo itself has two components: a (Python) __library__ and a database __engine__. The engine stores and internally manages the data cell, and the library allows the user to "work on" the data through an intuitive __interface__, which encapsulates the data.
 
-- compose
+"To work on" the data means mostly three things:
+
+1) compose
+2) manipulate
+3) share
+
+### Compose.
+
+Data cells can be composed like lego blocks. E.g. a given curated data cell on flaviviruses could be updated with new experimental results such as the following (in seconds and with a single command), given the new data were available in a data cell, maybe directly attached to the publication.
+
+_Shi, M. et al. Redefining the invertebrate RNA virosphere. Nature 540, 539–543 (2016)._
 
 ![Figure: Compose.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_compose.jpg)
 
-- manipulate
+### Manipulate
 
+A short example: Throught zoo's [API](https://github.com/viehwegerlib/zoo/blob/master/README.md), we might export a __sample__ of sequences to a fasta file, the sample having been stratified by the information in the "host" field. Given appropriate metadata, very complex queries are possible, such as:
+
+"All segments of virus X from 2007 onwards in a 500 km perimeter of Jena linked to Mosquito hosts, with sequences restricted to annotation Y" and sequence similarity to some reference strain Z."
+
+We feed the fasta file into our favourite __multiple sequence alignment__ (MSA) tool, such as Mafft. Note that zoo does not care about which downstream tools are used. Mafft or MUSCLE? RAxML or BEAST? As long as an interface to the data cell is implemented in the zoo library, any application can be employed seamlessly. Back to our MSA: Because we don't want to recompute it, we can import each sequence's alignment coordinates back into the data cell. We can now delete the raw MSA file, because we can reconstruct the MSA with the information in the data cell. The same goes for __trees, reference-based alignments__ etc.  
+
+Now we want to feed our MSA into a __machine-learning__ algorithm to predict the "host" class based on the sequence information. zoo's library has functions both to sample a test and train sequence set, and to (e.g. one-hot-)__encode__ the sequences into a binary matrix, commonly used by ML algorithms. 
 
 ![Figure: Manipulate.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_zoo.jpg)
 
-includes version control
+Because data cells are shared with the "Dat" protocol (see below), they are implicitly version controlled at all times, and any changes to a data cell are logged.
 
 ![Figure: Version control.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_version.jpg)
 
-- share
+### Share
+
+Data cells are shared with the [Dat protocol](https://github.com/datproject/dat):
+
+> Dat is a new p2p [peer-to-peer] hypermedia protocol. It provides public-key- & sha256-addressed file archives which can be synced securely and browsed on-demand. Dat supports streaming updates and partial on-demand replication, and has plans for versioned URLs and efficient compaction. -- [Dat protocol](https://www.datprotocol.com/)
+
+Amongst its [many advantages](https://github.com/datproject/dat#key-features), with Dat we do not need a central repository to host data cells, but they are exchanged directly between peers.
+
+An example: Let's say you had a [file](https://github.com/viehwegerlib/zoo/tree/master/zoo/data/zika) `zika.json` with some experimental Zika data. Dat creates a unique __link__ for this file, through which we can share it with whoever we please.
+
+```
+dat share .../zika_survey/  # contains zika.json
+# Syncing Dat Archive: .../zika_survey
+# Link: dat://ff92ce30e1ff6ebd75edeb42f04239367243a58b7838f50706bd995e5dbc5d4c
+```
+
+We can send this link to a colleague or put it in the zoo __registry__ for others to find. It is even possible to configure certain __privacy restrictions__, so not everybody on the network can access it.
+
+```
+# meanwhile in a faraway place
+dat clone ff92ce30e1ff6ebd75edeb42f04239367243a58b7838f50706bd995e5dbc5d4c
+ls
+# zika.json
+```
 
 ![Figure: Share.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_p2p.jpg)
 
+## How can I discover data cells? What is this "registry"?
 
+The registry is not necessary to exchange data cells. However, we would like to search for useful ones. The registry is a simple ledger that lists all available data cells, with some to-be-determined metadata. Wouldn't is be nice to search though the actual sequence contents of the listed data cells as well? This is made possible (to a certain extend) by including a [minhash signature](http://ivory.idyll.org/blog/tag/minhash.html) of all the sequences of a listed data cell in its registry metadata. 
 
-- composability: allow data to be more than the sum of its pars
-- reuse and deprecation: allows to monitor how active a dataset is used (think people/ academics generating data for a living: hard to assess normally)
-
-
-
-
-- What is a data cell? A cell holds it data in JSON format. However, its exact structure is determined by schemas. Schemas are composable hash map templates and serve as structural building blocks of a data cell. 
-
-- manipulation? interfaces that isolate/ encapsulate the data but allow maximal flexibility with tool use: as long as there is an interface implemented, a given tool can be used (so in theory all of them), nothing is baked in, really slim/ lean design: one data object, basically nested hash map operations
-- search: minhash
-    - raw datasets
-    - cell content
-    - phyloqueries
-    - privacy preserving ("walled garden" of ctb)
-- combination? because schemas, show base scheme + idea: seq, derivative, relative, ...
-- sharing: dat + register, how does indexing work? meta + else
-    - what is a p2p network and how does it work
-    - How does the registry work?
-    - How does sharing work
-- scale? in theory easy
+Continuing with the Zika example above: We minhashed all sequences in the Zika data cell, and then queried the resulting minhash signature against a data cell containing all viral reference genomes. Therein, a single species was identified as being similar to the Zika data cell signature: The Zika virus reference genome.
 
 ![Figure: Registry.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_registry.jpg)
 
-- access is random, i.e. can access parts of dataset as well, sharing can control data access, registry can define passwords/ access controls
+Note that a data cell registry has __not been created yet__. 
+
+## Where does the original sequence information come from?
+
+zoo aims to implement common interfaces between data cells and NCBI, EBI, UniProt and other large databases.
+
+## Yeah, but does it scale?
+
+zoo's (database) engine is provided by MongoDB, the de-facto industry standard in NoSQL databases. It provides excellent horizontal scalability. 
+
+Because MongoDB is a NoSql (document) database, its internal representation of data as documents and collections maps very well to zoo's data representation in data cells (= collections) and sequence records (= documents). 
+
+MongoDB recently added graph database functionalities, which allow rich linkage between sequence records, e.g. see an example [here](https://github.com/viehwegerlib/zoo/blob/master/examples/link_virus_segments.py).
+
+Because zoo will be optionally distributed as a [docker]() container, a data cell can be moved to a larger compute environment if local resources are not sufficient anymore. Note however that [we can load](https://github.com/viehwegerlib/zoo/blob/master/examples/import_flu_ncbi_dump.py) all available Influenza A virus sequences (> 700 k) from fasta in less than 10 min, and query them in subsecond time on a typical laptop.
+
+## What else can I do with it?
+
+Use cases we are investigating and which are feasible with zoo are:
+
+- Query a large (metagenomic) read set against a curated data cell, and classify the reads if they are identifyable from the cell's contents. This could either be a negative filter (to exclude all identified reads) if the aim is virus discovery, or a positive one if we want to isolate e.g. RNA-dependent RNA-polymerase fragments.
+- Link and search host and pathogen sequence information in a graph-database like manner.
+- We'll think of more stuff.
+
+## More technicalities
+
