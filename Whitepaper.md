@@ -12,7 +12,11 @@ zoo mainly intents to (in no particular order):
 
 ## Virus wha?
 
-Although zoo focuses on microbes, especially viruses, it is agnostic to the context of any particular sequence. A sequence is the atomic unit of information, and as such can be used to model many known (genomic) complexities {==q==}{>>Stadtler-Prohaska gene concept.<<}. A sequence is embedded in a context that is defined by one or more schemas, which in turn make up a __document__.
+Although zoo focuses on microbes, especially viruses, it is agnostic to the context of any particular sequence. A sequence is the atomic unit of information, and as such can be used to model many known (genomic) complexities, see e.g.:
+
+Stadler, P. F., Prohaska, S. J., Forst, C. V. & Krakauer, D. C. Defining genes: a computational framework. Theory Biosci 128, 165–170 (2009).
+
+A sequence is embedded in one or more __schemas__, which in turn make up a __document__.
 
 ![Figure: Sequence, template, data cell.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_schema.jpg)
 
@@ -37,6 +41,7 @@ The __relative__ field includes taxonomic, phylogenic and linked information. It
 
 The __derivative__ field summarizes or reexpresses the sequence information, e.g. via annotations, minhashes and alternative encodings like bracket-dot notation for secondary structures. Derived information is usually heavily dependent on the original sequence. For example, the annotation "open reading frame" (ORF) derives from the sequence's start and a stop codon position, which alone does not contain any useful information.  
 Note that all categories interact, e.g. we could use minhash signatures (derivative) to compare a sequence to other ones in the database, storing the result in a field under relative.  
+
 Schemas can be composed. For example, we can add annotations:
 
 ```
