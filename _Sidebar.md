@@ -1,8 +1,7 @@
 ## Basics
 
-- [Home](https://github.com/viehwegerlib/zoo/wiki/Home)
+- [The problem and desiderata](https://github.com/viehwegerlib/zoo/wiki/The-problem-and-desiderata)
 - [Whitepaper](https://github.com/viehwegerlib/zoo/wiki/Whitepaper)
-- [Value proposition](https://github.com/viehwegerlib/zoo/wiki/Value-proposition)
 - [Implementation](https://github.com/viehwegerlib/zoo/wiki/Implementation)
 - [Work with documents](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents)
 - [Work with schemas](https://github.com/viehwegerlib/zoo/wiki/Work-with-schemas)

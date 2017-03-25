@@ -1,3 +1,5 @@
+[[https://github.com/viehwegerlib/zoo/blob/master/zoo/img/main.png|alt=main]]
+
 ## What is zoo?
 
 __zoo__ is a tool to compose, manipulate and share units of sequence data, so-called __data cells__. Their are shared through a decentralized peer-to-peer network, implementing an __offline first__ design. Data cells are indexed in a __registry__, where both a cell's metadata and its sequence content can be seached (the latter via minhash signatures). zoo is highly __scalable__, so that it does not matter whether a cell contains 10 or 10 billion sequences.
@@ -161,3 +163,10 @@ Some of the use cases we are investigating and which are feasible with zoo:
 - Query a large (metagenomic) read set against a curated data cell, and classify the reads if they are identifyable from the cell's contents. This could either be a negative filter (to exclude all identified reads) if the aim is virus discovery, or a positive one if we want to isolate e.g. RNA-dependent RNA-polymerase fragments.
 - Link and search host and pathogen sequence information in a graph-database like manner.
 - We'll think of more stuff in the near future.
+
+## Credit
+
+Besides MongoDB, zoo uses ["sourmash"](https://github.com/dib-lab/sourmash), a Python library for minhash signature computation and efficient search via sequence Bloom trees:
+
+Brown, C. T. & Irber, L. sourmash: a library for MinHash sketching of DNA. The Journal of Open Source Software 1, (2016).
+
