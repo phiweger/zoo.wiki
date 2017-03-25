@@ -1,6 +1,7 @@
 ## Basics
 
 - [Home](https://github.com/viehwegerlib/zoo/wiki/Home)
+- [Whitepaper](https://github.com/viehwegerlib/zoo/wiki/Whitepaper)
 - [Value proposition](https://github.com/viehwegerlib/zoo/wiki/Value-proposition)
 - [Implementation](https://github.com/viehwegerlib/zoo/wiki/Implementation)
 - [Work with documents](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents)
