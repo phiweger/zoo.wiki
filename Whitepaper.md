@@ -29,11 +29,11 @@ A schema is a nested hash map and serves as template for the data cell structure
 }
 ```
 
-A __sequence__ is defined as a string with an arbitrary alphabet, typically RNA, DNA or protein. 
+A __sequence__ is defined as a string with an arbitrary alphabet, typically RNA, DNA or protein.  
 __Metadata__ describe the way a sequence "came to be known". Where was it sampled from, who by, from which host, through which sample preparation and sequencing methods?  
 The __relative__ field includes taxonomic, phylogenic and linked information. It adresses how a given sequence compares to others. Alignments and phylogenetic trees are archived here.  
 The __derivative__ field summarizes or reexpresses the sequence information, e.g. via annotations, minhashes and alternative encodings like bracket-dot notation for secondary structures. Derived information is usually heavily dependent on the original sequence. For example, the annotation "open reading frame" (ORF) derives from the sequence's start and a stop codon position, which alone does not contain any useful information.  
-Note that all categories interact, e.g. we could use minhash signatures (derivative) to compare a sequence to other ones in the database, storing the result in a field under relative.
+Note that all categories interact, e.g. we could use minhash signatures (derivative) to compare a sequence to other ones in the database, storing the result in a field under relative.  
 Schemas can be composed. For example, we can add annotations:
 
 ```
@@ -103,6 +103,6 @@ includes version control
     - How does sharing work
 - scale? in theory easy
 
-![Figure: Registry.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_schema.jpg)
+![Figure: Registry.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_registry.jpg)
 
 - access is random, i.e. can access parts of dataset as well, sharing can control data access, registry can define passwords/ access controls
