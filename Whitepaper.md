@@ -1,5 +1,3 @@
-[[https://github.com/viehwegerlib/zoo/blob/master/zoo/img/main.png|alt=main]]
-
 ## What is zoo?
 
 __zoo__ is a tool to compose, manipulate and share units of sequence data, so-called __data cells__. Their are shared through a decentralized peer-to-peer network, implementing an __offline first__ design. Data cells are indexed in a __registry__, where both a cell's metadata and its sequence content can be seached (the latter via minhash signatures). zoo is highly __scalable__, so that it does not matter whether a cell contains 10 or 10 billion sequences.
@@ -16,7 +14,7 @@ zoo mainly intents to (in no particular order):
 
 Although zoo focuses on microbes, especially viruses, it is agnostic to the context of any particular sequence. A sequence is the atomic unit of information, and as such can be used to model many known (genomic) complexities, see e.g.:
 
-Stadler, P. F., Prohaska, S. J., Forst, C. V. & Krakauer, D. C. Defining genes: a computational framework. Theory Biosci 128, 165–170 (2009).
+_Stadler, P. F., Prohaska, S. J., Forst, C. V. & Krakauer, D. C. Defining genes: a computational framework. Theory Biosci 128, 165–170 (2009)._
 
 A sequence is embedded in one or more __schemas__, which in turn make up a __document__.
 
@@ -168,5 +166,5 @@ Some of the use cases we are investigating and which are feasible with zoo:
 
 Besides MongoDB, zoo uses ["sourmash"](https://github.com/dib-lab/sourmash), a Python library for minhash signature computation and efficient search via sequence Bloom trees:
 
-Brown, C. T. & Irber, L. sourmash: a library for MinHash sketching of DNA. The Journal of Open Source Software 1, (2016).
+_Brown, C. T. & Irber, L. sourmash: a library for MinHash sketching of DNA. The Journal of Open Source Software 1, (2016)._
 
