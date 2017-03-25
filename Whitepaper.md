@@ -12,9 +12,7 @@ zoo mainly intents to (in no particular order):
 
 ## Virus wha?
 
-Although zoo focuses on microbes, especially viruses, it is agnostic to the context of any particular sequence. A sequence is the atomic unit of information, and as such can be used to model many known (genomic) complexities, see e.g.:
-
-_Stadler, P. F., Prohaska, S. J., Forst, C. V. & Krakauer, D. C. Defining genes: a computational framework. Theory Biosci 128, 165–170 (2009)._
+Although zoo focuses on microbes, especially viruses, it is agnostic to the context of any particular sequence. A sequence is the atomic unit of information, and as such can be used to model many known (genomic) complexities [1].
 
 A sequence is embedded in one or more __schemas__, which in turn make up a __document__.
 
@@ -79,9 +77,7 @@ A data cell is a __collection__ of documents. A data cell interacts with the out
 
 ### Compose.
 
-Data cells can be composed like lego blocks. E.g. a given curated data cell on flaviviruses could be updated with new experimental results such as the following (in seconds and with a single command), given the new data were available in a data cell, maybe directly attached to the publication.
-
-_Shi, M. et al. Redefining the invertebrate RNA virosphere. Nature 540, 539–543 (2016)._
+Data cells can be composed like lego blocks. E.g. a given curated data cell on flaviviruses could be updated with new experimental results such as the following (in seconds and with a single command), given the new data were available in a data cell, maybe directly attached to the publication. This would be ideal in many cases, particulary when many new (viral) species are discovered [2].
 
 ![Figure: Compose.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_compose.jpg)
 
@@ -164,7 +160,10 @@ Some of the use cases we are investigating and which are feasible with zoo:
 
 ## Credit
 
-Besides MongoDB, zoo uses ["sourmash"](https://github.com/dib-lab/sourmash), a Python library for minhash signature computation and efficient search via sequence Bloom trees:
+Besides MongoDB, zoo uses ["sourmash"](https://github.com/dib-lab/sourmash), a Python library for minhash signature computation and efficient search via sequence Bloom trees [3].
 
-_Brown, C. T. & Irber, L. sourmash: a library for MinHash sketching of DNA. The Journal of Open Source Software 1, (2016)._
+---
 
+[1]: Stadler, P. F., Prohaska, S. J., Forst, C. V. & Krakauer, D. C. Defining genes: a computational framework. Theory Biosci 128, 165–170 (2009).  
+[2]: Shi, M. et al. Redefining the invertebrate RNA virosphere. Nature 540, 539–543 (2016).  
+[3]: Brown, C. T. & Irber, L. sourmash: a library for MinHash sketching of DNA. The Journal of Open Source Software 1, (2016).

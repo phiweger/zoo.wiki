@@ -27,6 +27,8 @@ An important property of being portable is the ability to work locally and offli
 
 We implement such a structure, called __data cell__, which can be manipulated through a toolset called __zoo__, as we describe in a [whitepaper](https://github.com/viehwegerlib/zoo/wiki/Whitepaper).
 
+---
+
 [1]: Brum, J. R. et al. Patterns and ecological drivers of ocean viral communities. Science 348, 1261498 (2015).  
 [2]: Shi, M. et al. Redefining the invertebrate RNA virosphere. Nature 540, 539–543 (2016).  
 [3]: Doyle, A. C. A Study in Scarlet, Part 1, Chapter 5 (1887).  
