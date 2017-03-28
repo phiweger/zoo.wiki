@@ -1,4 +1,4 @@
-'''
+```
 # at place A, create some json
 zoo init file.json  # validation checks on records at this stage
 # more modifications
@@ -15,4 +15,4 @@ zoo commit -m 'new RNA viruses related to flavivirus'
 
 # at some place C, somebody already cloned zoo B
 zoo pull  # new sequences now present
-'''
+```
