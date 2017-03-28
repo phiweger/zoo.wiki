@@ -1,3 +1,1 @@
-Welcome!
-
-[[https://github.com/viehwegerlib/zoo/blob/master/zoo/img/main.png|alt=main]]
+Welcome! Please refer to the subsections to your right.
