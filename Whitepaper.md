@@ -69,6 +69,8 @@ As a further example, each genome segment of a segmented virus such as Influenza
 
 A data cell is a __collection__ of documents. A data cell interacts with the outside world through zoo. zoo itself has two components: a (Python) __library__ and a database __engine__. The engine stores and internally manages the data cell, and the library allows the user to "work on" the data through an intuitive __interface__, which encapsulates the data.
 
+A set of data cells is called __a data zoo__.
+
 "To work on" the data means mostly three things:
 
 1) compose
@@ -85,7 +87,7 @@ Data cells can be composed like lego blocks. E.g. a given curated data cell on f
 
 A short example: Throught zoo's [API](https://github.com/viehwegerlib/zoo/blob/master/README.md), we might export a __sample__ of sequences to a fasta file, the sample having been stratified by the information in the "host" field. Given appropriate metadata, very complex queries are possible, such as:
 
-"All segments of virus X from 2007 onwards in a 500 km perimeter of Jena linked to Mosquito hosts, with sequences restricted to annotation Y" and sequence similarity to some reference strain Z."
+"All segments of virus X from 2007 onwards in a 500 km perimeter of Jena linked to Mosquito hosts, with sequences restricted to annotation Y and sequence similarity to some reference strain Z."
 
 We feed the fasta file into our favourite __multiple sequence alignment__ (MSA) tool, such as Mafft. Note that zoo does not care about which downstream tools are used. Mafft or MUSCLE? RAxML or BEAST? As long as an interface to the data cell is implemented in the zoo library, any application can be employed seamlessly. Back to our MSA: Because we don't want to recompute it, we can import each sequence's alignment coordinates back into the data cell. We can now delete the raw MSA file, because we can reconstruct the MSA with the information in the data cell. The same goes for __trees, reference-based alignments__ etc.  
 
