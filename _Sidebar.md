@@ -1,5 +1,6 @@
 ## Basics
 
+- [Home](https://github.com/viehwegerlib/zoo/wiki/Home)
 - [The problem and desiderata](https://github.com/viehwegerlib/zoo/wiki/The-problem-and-desiderata)
 - [Whitepaper](https://github.com/viehwegerlib/zoo/wiki/Whitepaper)
 - [CLI](https://github.com/viehwegerlib/zoo/wiki/Command-line-interface)
