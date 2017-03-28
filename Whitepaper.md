@@ -69,7 +69,7 @@ As a further example, each genome segment of a segmented virus such as Influenza
 
 A data cell is a __collection__ of documents. A data cell interacts with the outside world through zoo. zoo itself has two components: a (Python) __library__ and a database __engine__. The engine stores and internally manages the data cell, and the library allows the user to "work on" the data through an intuitive __interface__, which encapsulates the data.
 
-A set of data cells is called __a data zoo__.
+A set of data cells is called __a data zoo__, and corresponds to a __database__ in MongoDB (see below).
 
 "To work on" the data means mostly three things:
 
