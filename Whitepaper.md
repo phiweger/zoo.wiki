@@ -1,6 +1,6 @@
 ## What is zoo?
 
-__zoo__ is a tool to compose, manipulate and share units of sequence data, so-called __data cells__. Their are shared through a decentralized peer-to-peer network, implementing an __offline first__ design. Data cells are indexed in a __registry__, where both a cell's metadata and its sequence content can be seached (the latter via minhash signatures). zoo is highly __scalable__, so that it does not matter whether a cell contains 10 or 10 billion sequences.
+__zoo__ is a tool to compose and manipulate units of sequence data, so-called __data cells__, as well as a __protocol__ to share them. Their are shared through a decentralized peer-to-peer network, implementing an __offline first__ design. Data cells are indexed in a __registry__, where both a cell's metadata and its sequence content can be seached (the latter via minhash signatures). zoo is highly __scalable__, so that it does not matter whether a cell contains 10 or 10 billion sequences.
 
 zoo mainly intents to (in no particular order):
 
