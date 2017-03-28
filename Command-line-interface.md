@@ -1,4 +1,4 @@
-```
+```shell
 # at place A, create some json
 zoo init file.json  # validation checks on records at this stage
 # more modifications
