@@ -1,3 +1,5 @@
+Note: The following code is for reference only, and not intended as a structured tutorial.
+
 ```shell
 # at place A, create some json
 zoo init file.json  # validation checks on records at this stage
@@ -131,11 +133,10 @@ zoo commit --db virus --cell original --ksize 3,4,5 --n 5 modified
 zoo add --db virus --cell modified original.json
 zoo pull --db virus --cell modified modified.json
 # Updating cell's md5 hashes.
+# / 0 Elapsed Time: 0:00:00
 # 
-# No change.
-# 
-# No change.
-# Replace.
+# 2 entries unchanged.
+# 1 entries replaced.
 ```
 
 ```
