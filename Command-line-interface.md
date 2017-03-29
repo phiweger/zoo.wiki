@@ -49,3 +49,99 @@ zoo drop --db zika --cell a --force
 # Dropped cell "a" from database "zika".
 
 ```
+
+pull
+
+```shell
+zoo init --db virus --cell original virus.json
+# Initializing data cell.
+# 3 entries inserted into cell "original".
+# Primary key assigned to field "_id".
+zoo commit --db virus --cell original --ksize 3,4,5 --n 5 original
+
+mkdir send
+cp original.json send/
+dat share send/
+# Syncing Dat Archive: /Users/pi/tmp/send
+# Link: dat://73401e1b931164763ecc5a04fad78e4788682677cefc718ebf49f6b4fe4dbad7
+
+mkdir receive
+dat clone receive/
+# Download Finished!
+# Total size: 1 file (484 B)
+ls receive
+# original.json
+
+
+```
+
+```python
+from pymongo import MongoClient
+
+c = MongoClient('localhost:27017')['virus']['original']
+[i for i in c.find()]
+
+# we did experiments to replace "N" in bunyavirus seq w/ nucleotides
+c.update_one({'virus': 'bunya'}, {'$set': {'sequence': 'ACTACCTTATA'}})
+```
+
+```shell
+zoo commit --db virus --cell original --ksize 3,4,5 --n 5 original
+
+# before
+cat original.json
+{"_id": "89d96f57-63d1-4efc-9c5b-13af6473eaad", "alt_id": {"gb": "gb1"}, "md5": "e7b1f3d8199b4b7fd5d54af4a1afac37", "sequence": "ACTAACCTATA", "virus": "flavi"}
+{"_id": "ecd51cba-ce85-4c48-b63d-40a29a1b6676", "alt_id": {"gb": "gb1"}, "md5": "87bb94d7795874f84ef7731a823be434", "sequence": "TTTAACCTATA", "virus": "corona"}
+{"_id": "780ca018-6267-440d-86e0-56fe0c211d70", "alt_id": {"gb": "gb1"}, "md5": "4c720baa79bfaf58597660b9720cd5d8", "sequence": "ACTANNNNATA", "virus": "bunya"}
+
+zoo commit --db virus --cell original --ksize 3,4,5 --n 5 original
+# Dumping data cell.
+# | 3 Elapsed Time: 0:00:00
+# Done.
+
+# after
+cat original.json
+{"_id": "89d96f57-63d1-4efc-9c5b-13af6473eaad", "alt_id": {"gb": "gb1"}, "md5": "e7b1f3d8199b4b7fd5d54af4a1afac37", "sequence": "ACTAACCTATA", "virus": "flavi"}
+{"_id": "ecd51cba-ce85-4c48-b63d-40a29a1b6676", "alt_id": {"gb": "gb1"}, "md5": "87bb94d7795874f84ef7731a823be434", "sequence": "TTTAACCTATA", "virus": "corona"}
+{"_id": "780ca018-6267-440d-86e0-56fe0c211d70", "alt_id": {"gb": "gb1"}, "md5": "e5a49f574d58bfc3d27fe2c93285a199", "sequence": "ACTACCTTATA", "virus": "bunya"}
+
+zoo drop --db virus --cell original --force
+```
+
+dat still buggy. try without and "simulate changed files".
+
+```shell
+zoo drop --db virus --cell original --force
+zoo init --db virus --cell original virus.json
+zoo commit --db virus --cell original --ksize 3,4,5 --n 5 original
+```
+
+```python
+from pymongo import MongoClient
+
+c = MongoClient('localhost:27017')['virus']['original']
+[i for i in c.find()]
+
+# we did experiments to replace "N" in bunyavirus seq w/ nucleotides
+c.update_one({'virus': 'bunya'}, {'$set': {'sequence': 'ACTACCTTATA'}})
+```
+
+```
+zoo commit --db virus --cell original --ksize 3,4,5 --n 5 modified
+zoo add --db virus --cell modified original.json
+zoo pull --db virus --cell modified modified.json
+# Updating cell's md5 hashes.
+# 
+# No change.
+# 
+# No change.
+# Replace.
+```
+
+```
+tail -n1 original.json
+# {"_id": "c133bf2d-04b1-4c8e-910a-c41e5376bae5", "alt_id": {"gb": "gb1"}, "md5": "4c720baa79bfaf58597660b9720cd5d8", "sequence": "ACTANNNNATA", "virus": "bunya"}
+
+tail -n1 modified.json
+# {"_id": "c133bf2d-04b1-4c8e-910a-c41e5376bae5", "alt_id": {"gb": "gb1"}, "md5": "e5a49f574d58bfc3d27fe2c93285a199", "sequence": "ACTACCTTATA", "virus": "bunya"}
+```

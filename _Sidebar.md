@@ -7,6 +7,7 @@
 - [Implementation](https://github.com/viehwegerlib/zoo/wiki/Implementation)
 - [Work with documents](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents)
 - [Work with schemas](https://github.com/viehwegerlib/zoo/wiki/Work-with-schemas)
+- [Version control](https://github.com/viehwegerlib/zoo/wiki/Version-control)
 - Features:
     - [EDA](https://github.com/viehwegerlib/zoo/wiki/EDA)
     - [Sample](https://github.com/viehwegerlib/zoo/wiki/Sample)
