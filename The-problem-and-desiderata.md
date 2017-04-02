@@ -38,7 +38,16 @@ An important property of being portable is the ability to work locally and offli
 However, some progress has been made in the design of a format that fulfills these desiderata. The concept of a [Data package](http://frictionlessdata.io/data-packages/) has the potential to bridge the gap between data storage and analysis:
 
 > Data Package is a simple container format used to describe and package a collection of data. The format provides a simple contract for data interoperability that supports frictionless delivery, installation and management of data.  
-Data Packages can be used to package any kind of data. At the same time, for specific common data types such as tabular data is has support for providing important additional descriptive metadata – for example, describing the columns and data types in a CSV.
+
+> Data Packages can be used to package any kind of data. At the same time, for specific common data types such as tabular data is has support for providing important additional descriptive metadata – for example, describing the columns and data types in a CSV.
+
+> The following core principles inform our approach:
+
+- Simplicity
+- Extensibility and customisation by design
+- Metadata that is human-editable and machine-usable
+- Reuse of existing standard formats for data
+- Language, technology and infrastructure agnostic
 
 Incorporating ideas from the data package design, we implement the __data cell__, which can be manipulated through a toolset called __zoo__. This is described next in our [whitepaper](https://github.com/viehwegerlib/zoo/wiki/Whitepaper).
 
