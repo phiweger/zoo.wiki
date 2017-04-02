@@ -3,7 +3,8 @@
 - 2ndary structure
 - ...
 
-Basically zoo provides two things:
+Basically zoo provides three things:
 
-- struccture: a data package like modular structure to ship data around (the protocol)
+- structure: a data package like modular structure to ship data around (the protocol)
+- a mapping of this structure to a performant document database
 - encapsulation/ interface: modular interface to this data

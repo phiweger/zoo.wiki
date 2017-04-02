@@ -4,6 +4,14 @@ Through extensive sequencing efforts of samples from ocean water [1] to pools of
 
 From a practical point of view, existing data structures need to expand to accomodate this diversity. In the detective work of the microbial bioinformatician: "One's [data structures] must be as broad as Nature, if they are to interpret Nature.", to paraphrase Sherlock Holmes [3].
 
+## Effective data
+
+For data to be effective, certain properties are commonly identified. For example, the [FAIR Data Principles](https://www.force11.org/group/fairgroup/fairprinciples) call for data to be __findable, accessible, interoperable and reusable__. Others rank desirable properties in a [pyramid](https://www.elsevier.com/connect/10-aspects-of-highly-effective-research-data), with the foundation being sustainably stored data, that higher up is shared and close to the tip is trusted, which includes properties like being __comprehensive, reviewed and reproducible__.
+
+> The established public sequence databases of the International Nucleotide Sequence Database Collaboration ([INSDC](http://www.insdc.org/)) provide comprehensive and sustainable data infrastructure for the sharing, dissemination and publication of sequence, contextual and derived data, such as genome assemblies, epidemiological data relating to isolates and functional annotation. Indeed, all major publishers and funders require ultimate publication of these data through these databases. While the public databases provide the key technologies and capacity to deal with viral sequence data, they remain generalists across all species, viral and cellular. -- Guy Cochrane, personal communication
+
+What these databases don't provide is a format that bridges the current gap between storage and query of data and the actual data analysis.  
+
 ## Current solutions
 
 Current solutions lack on three aspects: __integration, flexibility and availability__.
@@ -25,7 +33,14 @@ Second, this data structure needs a well designed API, which allows complex quer
 Third, we likely need to share data with collaborators and other stakeholders. Thus, the data structure needs to be implemented in a highly portable way, including easy and quick setup/ deletion as well as version control. The data structure is created for usage in the context of a project, and can be discarded after usage, while logging all the steps needed to recreate it if need be. Furthermore, we need to create a registry of all these available data collections.  
 An important property of being portable is the ability to work locally and offline. That is why a data hub should not require access to cloud services at all times. However, any implementation needs to be scalable too: It should not matter whether the data collection contains 1 thousand or 1 billion entries, with seamless upscaling in remote compute environments. 
 
-We implement such a structure, called __data cell__, which can be manipulated through a toolset called __zoo__, as we describe in a [whitepaper](https://github.com/viehwegerlib/zoo/wiki/Whitepaper).
+## Data packages - a first step
+
+However, some progress has been made in the design of a format that fulfills these desiderata. The concept of a [Data package](http://frictionlessdata.io/data-packages/) has the potential to bridge the gap between data storage and analysis:
+
+> Data Package is a simple container format used to describe and package a collection of data. The format provides a simple contract for data interoperability that supports frictionless delivery, installation and management of data.  
+Data Packages can be used to package any kind of data. At the same time, for specific common data types such as tabular data is has support for providing important additional descriptive metadata – for example, describing the columns and data types in a CSV.
+
+Incorporating ideas from the data package design, we implement the __data cell__, which can be manipulated through a toolset called __zoo__. This is described next in our [whitepaper](https://github.com/viehwegerlib/zoo/wiki/Whitepaper).
 
 ---
 
