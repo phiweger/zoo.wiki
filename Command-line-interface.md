@@ -146,3 +146,11 @@ tail -n1 original.json
 tail -n1 modified.json
 # {"_id": "c133bf2d-04b1-4c8e-910a-c41e5376bae5", "alt_id": {"gb": "gb1"}, "md5": "e5a49f574d58bfc3d27fe2c93285a199", "sequence": "ACTACCTTATA", "virus": "bunya"}
 ```
+
+diff
+
+```
+zoo add --db diff --cell mock tests/cell_a.json
+zoo diff --db diff --cell mock --out diff.json tests/cell_b.json
+cat diff.json
+```
