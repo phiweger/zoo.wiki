@@ -171,3 +171,9 @@ $ sourmash sbt_search --ksize 16 reference survey.fa.sig
 loaded query: survey.fa... (k=16, DNA)
 0.11 0ef85591-d464-4953-915f-f673907b7e8e (Zika reference genome)
 ```
+
+status
+
+```
+zoo status --db diff --cell mock --example
+```
