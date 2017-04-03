@@ -35,6 +35,23 @@ iav['derivative']['annotation'].append(anno)
 
 To see how you can enforce a schema when importing data, refer to the corresponding wiki entry ["Working with documents"](https://github.com/viehwegerlib/zoo/wiki/Work-with-documents).
 
+## JSON schema
+
+Note: This section is for reference only and not yet instructive at all.
+
+- [simple](http://json-schema.org/example1.html) example
+- can specify [patterns](http://json-schema.org/example2.html)
+
+be aware:
+
+> Not all constraints can be expressed. JSON Schema limits itself to describing the structure of JSON data, it cannot express functional constraints. If we take an NFS entry as an example, JSON Schema alone cannot check that the submitted NFS server's hostname, or IP address, is actually correct: this check is left to applications.
+
+resources:
+
+- [JSON schema](http://json-schema.org/)
+- [tutorial](https://spacetelescope.github.io/understanding-json-schema/)
+- validation [tool](https://github.com/Julian/jsonschema) (Python)
+
 ## Technicalities
 
 - representing "empty" in JSON, tl;dr: there is no standard (stackoverflow, 21120999)
