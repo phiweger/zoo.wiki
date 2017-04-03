@@ -1,7 +1,5 @@
 ![Figure: CLI use case.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_cli.jpg)
 
-Missing: `zoo drop`, `zoo destroy`
-
 Note: The following code is for reference only, and not intended as a structured tutorial.
 
 ```shell
