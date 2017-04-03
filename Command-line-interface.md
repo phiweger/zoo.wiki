@@ -154,3 +154,20 @@ zoo add --db diff --cell mock tests/cell_a.json
 zoo diff --db diff --cell mock --out diff.json tests/cell_b.json
 cat diff.json
 ```
+
+minhash, SBT
+
+```
+$ zoo sbt_index --db ref --cell ref --ksize 16 --nsketch 1000 \
+reference
+Initialize SBT.
+Compute minhash signatures for selected documents.
+k-mer size: 16, sketch size: 1000
+\ 9158 Elapsed Time: 0:01:45
+Save SBT.
+Done.
+$ sourmash sbt_search --ksize 16 reference survey.fa.sig
+# running sourmash subcommand: sbt_search
+loaded query: survey.fa... (k=16, DNA)
+0.11 0ef85591-d464-4953-915f-f673907b7e8e (Zika reference genome)
+```
