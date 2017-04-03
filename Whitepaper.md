@@ -126,6 +126,10 @@ ls
 
 ![Figure: Share.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_p2p.jpg)
 
+The complete "data cycle" then looks something like this:
+
+![Figure: Share.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_cycle.jpg)
+
 ## How can I discover data cells? What is this "registry"?
 
 The registry is not necessary to exchange data cells. However, we would like to search for useful ones. The registry is a simple ledger that lists all available data cells, with some to-be-determined metadata. Wouldn't is be nice to search though the actual sequence contents of the listed data cells as well? This is made possible (to a certain extend) by including a [minhash signature](http://ivory.idyll.org/blog/tag/minhash.html) of all the sequences of a listed data cell in its registry metadata. 
