@@ -52,6 +52,14 @@ resources:
 - [tutorial](https://spacetelescope.github.io/understanding-json-schema/)
 - validation [tool](https://github.com/Julian/jsonschema) (Python)
 
+## Schema creation
+
+Where do schemas come from? Ultimately, there will probably be some dedicated part of the registry, where there are curated schemas for different virus instances. However, for now they are shared with the data themselves.
+
+Somebody curating a data cell does so with certain criteria. For example, the nomenclature for Influenza A virus is well defined, and we might want to enforce future entries to have a valid nomenclature entry. We can do this by defining a schema (or a set of schemas) that take this into account. Then, on initializing/ adding/ committing a data cell, the option `--validate` allows schema enforcement.
+
+![Figure: Creating a schema.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_schema_def.jpg)
+
 ## Technicalities
 
 - representing "empty" in JSON, tl;dr: there is no standard (stackoverflow, 21120999)
