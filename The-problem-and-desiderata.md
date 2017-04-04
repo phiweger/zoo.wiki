@@ -30,8 +30,12 @@ Availability: Many data sets are either not made available at all, or on institu
 
 Following is a list of projects that to some extent implement this sort of genomics data structure, that sits between large-scale databases (NCBI, EBI, ...) and the downstream analysis (which they partially include):
 
-- [nextstrain](http://www.nextstrain.org/)
 - [GLUE](http://tools.glue.cvr.ac.uk/)
+- [nextstrain](http://www.nextstrain.org/)
+
+The latter does extensive collections of data from various sources, and some of the results are the archetypical candidate for a data cell in zoo:
+
+> This project is a collaboration between the many groups that sequenced virus genomes during the 2014-2016 epidemic in West Africa. Most of the sequence data has been deposited in GenBank __but this repository represents a comprehensive data set curated and annotated by the groups involved__. The data is currently being analysed with the intent to publish a paper on the spatial and temporal dynamics inferred from virus genome sequences. The analyses and the methods and scripts that underly them will be posted to this repository in the spirit of Open Science and we welcome comments. We hope that early access to this data set and the downstream products such as time-calibrated trees and inferred spatial patterns will foster further research in this area. -- [source](https://github.com/ebov/space-time)
 
 ## Desiderata
 
