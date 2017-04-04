@@ -4,6 +4,12 @@ Through extensive sequencing efforts of samples from ocean water [1] to pools of
 
 From a practical point of view, existing data structures need to expand to accomodate this diversity. In the detective work of the microbial bioinformatician: "One's [data structures] must be as broad as Nature, if they are to interpret Nature.", to paraphrase Sherlock Holmes [3].
 
+The unresolved problem is how to move data effectively:
+
+- between large sequence databases and downstream applications
+- between collaborators
+- through time (i.e. version control)
+
 ## Effective data
 
 For data to be effective, certain properties are commonly identified. For example, the [FAIR Data Principles](https://www.force11.org/group/fairgroup/fairprinciples) call for data to be __findable, accessible, interoperable and reusable__. Others rank desirable properties in a [pyramid](https://www.elsevier.com/connect/10-aspects-of-highly-effective-research-data), with the foundation being sustainably stored data, that higher up is shared and close to the tip is trusted, which includes properties like being __comprehensive, reviewed and reproducible__.
