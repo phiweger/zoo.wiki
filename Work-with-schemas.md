@@ -60,6 +60,8 @@ Somebody curating a data cell does so with certain criteria. For example, the no
 
 ![Figure: Creating a schema.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_schema_def.jpg)
 
+For an example of how schema validation is implemented in zoo, see this [example](https://github.com/viehwegerlib/zoo/blob/master/examples/schema_validation.py).
+
 ## Technicalities
 
 - representing "empty" in JSON, tl;dr: there is no standard (stackoverflow, 21120999)
