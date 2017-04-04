@@ -22,6 +22,11 @@ Flexibility: A composed dataset usually has a flat structure and does not lend i
 
 Availability: Many data sets are either not made available at all, or on institutional websites. This model has a short half-life (due to loss of interest, funding or maintenance), and so links break and data is left inaccessible. Furthermore, access to large databases such as NCBI is usually rate restricted, and sometimes unavailable, effectively halting work for many.
 
+Following is a list of projects that to some extent implement this sort of genomics data structure, that sits between large-scale databases (NCBI, EBI, ...) and the downstream analysis (which they partially include):
+
+- [nextstrain](http://www.nextstrain.org/)
+- [GLUE](http://tools.glue.cvr.ac.uk/)
+
 ## Desiderata
 
 From these shortcomings we can directly derive three desiderata of a data structure in microbial bioinformatics:
