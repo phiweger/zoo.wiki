@@ -220,3 +220,11 @@ dat pull receive/
 '''
 
 ```
+
+load
+
+```
+zoo load --source ncbi --fmt json --email '' \
+--ids data/rna_virome_shi2016/rna_virome_shi2016.txt \
+result.json
+```
