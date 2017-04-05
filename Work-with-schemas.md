@@ -1,6 +1,12 @@
-zoo is a sequence centric data structure, which influences the database schema design. A sequence record comprises 4 main components or "fields": 
+zoo is a sequence centric data structure, which influences the database schema design. 
 
+The minimum schema has 2 components or "fields":
+
+- _id
 - sequence
+
+However, the typical (and more useful) sequence record will typically hold three more fields.: 
+
 - metadata
 - relative
 - derivative
