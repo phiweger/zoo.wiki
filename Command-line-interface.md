@@ -227,4 +227,10 @@ load
 zoo load --source ncbi --fmt json --email '' \
 --ids data/rna_virome_shi2016/rna_virome_shi2016.txt \
 result.json
+
+# streaming GenBank records in JSON format to cell
+zoo load --source ncbi --fmt json --email '' \
+--ids data/rna_virome_shi2016/rna_virome_shi2016.txt \ 
+--stdout - | \
+zoo init --db foo --cell bar -
 ```
