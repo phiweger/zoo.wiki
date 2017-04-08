@@ -234,3 +234,15 @@ zoo load --source ncbi --fmt json --email '' \
 --stdout - | \
 zoo init --db foo --cell bar -
 ```
+
+dump
+
+```
+cat q.json
+# {}
+zoo dump --query q.json --selection _id,meta.date,meta.geo.cou,seq \
+--delim "|" --fmt fasta dump.fa
+head -n2 dump.fa
+# >a0b5d956-a940-427d-b5ff-f3a22e750389|2015-09-07|sierra_leone
+# NNNNNNNNNNNNNNNNNNNNNNNNNNNNNTTTAGGATCTTTTGTGTGCGAATAACTAT...
+```
