@@ -245,4 +245,13 @@ zoo dump --query q.json --selection _id,meta.date,meta.geo.cou,seq \
 head -n2 dump.fa
 # >a0b5d956-a940-427d-b5ff-f3a22e750389|2015-09-07|sierra_leone
 # NNNNNNNNNNNNNNNNNNNNNNNNNNNNNTTTAGGATCTTTTGTGTGCGAATAACTAT...
+
+# pipe to stdout
+zoo dump --query q.json --selection _id - > qdump.json
+zoo dump --query q.json --selection _id | wc -l
+zoo dump --query q.json --selection _id,seq --fmt fasta - | grep ">" | head
+
+# minhash
+zoo dump --query q.json --selection _id,seq --fmt fasta - | \
+sourmash compute -k 16 -n 100 --singleton --out q.sig -
 ```
