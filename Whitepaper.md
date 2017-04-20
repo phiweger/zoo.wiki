@@ -130,7 +130,7 @@ The complete "data cycle" then looks something like this:
 
 ![Figure: Share.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_cycle.jpg)
 
-![Figure: Share.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_cycle2.jpg)
+![Figure: Cycle data from sequence archive to data cell(s) and back.](https://github.com/viehwegerlib/zoo/blob/master/zoo/img/fig_cycle2.png)
 
 ## How can I discover data cells? What is this "registry"?
 
